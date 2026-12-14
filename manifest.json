@@ -16,7 +16,8 @@
     "scripting",
     "debugger",
     "nativeMessaging",
-    "idle"
+    "idle",
+    "cookies"
   ],
   "host_permissions": [
     "https://api.binance.com/*",
@@ -24,7 +25,8 @@
     "https://api.cognitive.microsofttranslator.com/*",
     "https://*.tts.speech.microsoft.com/*",
     "http://127.0.0.1/*",
-    "http://localhost/*"
+    "http://localhost/*",
+    "https://*.zhihu.com/*"
   ],
   "content_scripts": [
     {
