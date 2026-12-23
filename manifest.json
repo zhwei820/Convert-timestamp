@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "时间戳转化",
   "version": "1.3.0",
-  "description": "时间戳与日期双向转换工具，支持弹窗输入、选中文字右键菜单转换与英文翻译，内置 GitLab Pipeline 状态监控、Gmail 新邮件通知、DevTools 请求复制面板、知乎答案右键长截图与工具栏 SOL 实时价格徽章",
+  "description": "时间戳与日期双向转换工具，支持弹窗输入、选中文字右键菜单转换，内置 GitLab Pipeline 状态监控、Gmail 新邮件通知、DevTools 请求复制面板、知乎答案右键长截图与工具栏 SOL 实时价格徽章",
   "action": {
     "default_popup": "src/popup.html"
   },
@@ -13,7 +13,6 @@
     "contextMenus",
     "alarms",
     "activeTab",
-    "scripting",
     "debugger",
     "nativeMessaging",
     "idle",
@@ -22,8 +21,6 @@
   "host_permissions": [
     "https://api.binance.com/*",
     "https://api.coingecko.com/*",
-    "https://api.cognitive.microsofttranslator.com/*",
-    "https://*.tts.speech.microsoft.com/*",
     "http://127.0.0.1/*",
     "http://localhost/*",
     "https://*.zhihu.com/*"
@@ -104,6 +101,16 @@
     },
     {
       "matches": [
+        "https://ninedata.matrixport.io/*"
+      ],
+      "js": [
+        "src/ninedata-table-copy.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
         "*://*/*"
       ],
       "js": [
@@ -148,7 +155,6 @@
         "*://www.zhihu.com/*"
       ],
       "js": [
-        "src/zhihu-read-aloud.js",
         "src/zhihu-answer-screenshot.js"
       ],
       "run_at": "document_idle",

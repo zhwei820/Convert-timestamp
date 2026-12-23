@@ -11,29 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // const copyButton = document.getElementById("btn001");
   // copyButton.onclick = focusAndSelect;
 
-  if (chrome && chrome.storage && chrome.storage.local) {
-    // 知乎自动朗读：默认开启
-    const zhihuReadAloudCheckbox = document.getElementById("zhihuReadAloud");
-    chrome.storage.local.get(["zhihuReadAloudEnabled"], function (result) {
-      zhihuReadAloudCheckbox.checked = result.zhihuReadAloudEnabled !== false;
-    });
-    zhihuReadAloudCheckbox.addEventListener("change", function () {
-      chrome.storage.local.set({
-        zhihuReadAloudEnabled: zhihuReadAloudCheckbox.checked,
-      });
-    });
-
-    ["azureTranslatorKey", "azureTranslatorRegion", "azureSpeechKey", "azureSpeechRegion"].forEach(function (id) {
-      const field = document.getElementById(id);
-      chrome.storage.local.get([id], function (result) {
-        field.value = result[id] || (/Region$/.test(id) ? "eastus" : "");
-      });
-      field.addEventListener("change", function () {
-        chrome.storage.local.set({ [id]: field.value.trim() });
-      });
-    });
-  }
-
   setupDevtoolsPanelShortcut();
   setupVaultShortcut();
 

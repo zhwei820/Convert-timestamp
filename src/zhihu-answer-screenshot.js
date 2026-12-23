@@ -74,7 +74,7 @@
         restoreFns.push(() => el.style.setProperty(prop, old, oldPriority));
     }
 
-    // 答案内部的吸底操作栏放回原位；答案外部的悬浮物（顶栏、朗读按钮等）隐藏
+    // 答案内部的吸底操作栏放回原位；答案外部的悬浮物（顶栏等）隐藏
     function neutralizeFloating(box) {
         for (const el of document.body.querySelectorAll("*")) {
             const pos = getComputedStyle(el).position;
